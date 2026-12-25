@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     };
     await user.save();
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://hanilifestyle.vercel.app";
     const link = `${appUrl}/forgot-password?token=${rawToken}&email=${encodeURIComponent(user.email)}`;
     await sendEmail({
       to: user.email,

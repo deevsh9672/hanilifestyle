@@ -52,7 +52,7 @@ export function buildOrderEmailHtml(params: {
   note?: string;
 }): string {
   const statusLabel = ORDER_STATUS_LABELS[params.status] || params.status;
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://hanilifestyle.vercel.app";
   return `
   <div style="font-family:Inter,Arial,sans-serif;background:#FBF7F0;padding:24px;color:#222222;">
     <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #E6DCD0;border-radius:16px;overflow:hidden;">
