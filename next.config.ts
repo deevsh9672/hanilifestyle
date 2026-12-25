@@ -15,12 +15,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
-    ],
+    unoptimized: true,
   },
   serverExternalPackages: ["mongoose", "bcryptjs", "nodemailer"],
   async rewrites() {

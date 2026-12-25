@@ -5,7 +5,7 @@
 **Phone / WhatsApp:** +91 8824638410  
 **Currency / Language:** INR (`₹`), English
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB Atlas (Mongoose with transactions)**, **Cloudinary**, **Razorpay + Cash on Delivery**, and **Nodemailer SMTP**.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB Atlas (Mongoose with transactions + built-in media storage)**, **Razorpay + Cash on Delivery**, and **Nodemailer SMTP**.
 
 ---
 
@@ -13,7 +13,7 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB
 
 - **Customer Store:** Editorial home page (hero slider, Men/Women/Kids tiles, new arrivals, best sellers, festive & wedding edit, offers, Visit Our Store section), live search suggestions, multi-facet filters (category, size, colour, price, discount), sorting & pagination, product detail page with gallery zoom, colour/size picker, size guide, pincode delivery check, WhatsApp ordering, verified buyer reviews only, cart with coupons & server-side pricing, Razorpay + COD checkout, static info & policy pages, mobile bottom bar, floating WhatsApp & Call buttons, custom 404.
 - **User Panel (`/account`):** Email/password and Mobile OTP login, forgot/reset password, profile editing, multiple delivery addresses, wishlist, order tracking timeline, printable/downloadable tax invoice, cancel/return/exchange requests, verified buyer reviews (only after delivery).
-- **Admin Panel (`/admin`):** Separate secure login (`/admin/login`), role-based access (`OWNER` full access vs `STAFF` products & orders only), dashboard KPIs & 7-day revenue chart, product CRUD + variants (SKU, price, stock) + Cloudinary upload + bulk CSV upload, categories, banners, coupons, orders (status updates with email notifications, invoice & packing slip print), returns/refunds with atomic restock, customers (block/unblock), review moderation, sales & stock CSV reports, and store settings (shipping, serviceable pincodes, COD toggle).
+- **Admin Panel (`/admin`):** Separate secure login (`/admin/login`), role-based access (`OWNER` full access vs `STAFF` products & orders only), dashboard KPIs & 7-day revenue chart, product CRUD + variants (SKU, price, stock) + direct MongoDB multi-image upload (no Cloudinary required!) + bulk CSV upload, categories, banners, coupons, orders (status updates with email notifications, invoice & packing slip print), returns/refunds with atomic restock, customers (block/unblock), review moderation, sales & stock CSV reports, and store settings (shipping, serviceable pincodes, COD toggle).
 - **Security:** `bcryptjs` (cost 12) password hashing, separate `HttpOnly` `Secure` `SameSite=Lax` JWT cookies (`hls_session` & `hls_admin_session`), Mongo-backed rate limiting on login/OTP/forgot-password, Zod input validation, server-side INR pricing, timing-safe Razorpay HMAC-SHA256 signature verification, CSV formula-injection neutralization, and MongoDB transactions to prevent overselling stock.
 - **SEO & Speed:** Local SEO targeting *"clothing store in Sanganer Jaipur"*, `ClothingStore` & `Product` JSON-LD schema (no fabricated `aggregateRating`), dynamic `sitemap.xml` & `robots.txt`, Open Graph tags, optimized lazy-loaded images.
 
@@ -49,7 +49,6 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB
 | `JWT_SECRET` | Random 32+ char secret for customer `hls_session` cookie |
 | `ADMIN_JWT_SECRET` | Separate random 32+ char secret for admin `hls_admin_session` cookie |
 | `OWNER_NAME` / `OWNER_EMAIL` / `OWNER_PHONE` / `OWNER_PASSWORD` | Used by `scripts/create-admin.ts` to seed Owner account |
-| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary image upload credentials |
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` / `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Razorpay checkout & HMAC signature verification |
 | `RAZORPAY_WEBHOOK_SECRET` | Webhook signature secret for `/api/payments/razorpay/webhook` |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | Hostinger Email / SMTP credentials for order updates |

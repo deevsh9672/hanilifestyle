@@ -11,3 +11,4 @@ export { Review } from "./Review";
 export { ReturnRequest } from "./ReturnRequest";
 export { Settings } from "./Settings";
 export { RateLimit } from "./RateLimit";
+export { Media } from "./Media";
