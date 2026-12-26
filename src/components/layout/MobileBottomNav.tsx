@@ -34,19 +34,19 @@ export function MobileBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-medium transition ${
+              className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium transition sm:py-2.5 sm:text-[11px] ${
                 isActive ? "text-[#3B1642]" : "text-[#5F5754]"
               }`}
             >
               <span className="relative">
-                <Icon className={`h-5 w-5 ${isActive ? "stroke-[2.3]" : "stroke-[1.8]"}`} />
+                <Icon className={`h-4.5 w-4.5 sm:h-5 sm:w-5 ${isActive ? "stroke-[2.3]" : "stroke-[1.8]"}`} />
                 {item.badge > 0 && (
                   <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E8892B] px-1 text-[9px] font-bold text-white">
                     {item.badge}
                   </span>
                 )}
               </span>
-              <span>{item.label}</span>
+              <span className="truncate">{item.label}</span>
               {isActive && (
                 <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#3B1642]" />
               )}

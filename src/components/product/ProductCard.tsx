@@ -84,13 +84,13 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Info */}
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-[#5F5754]">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+        <p className="truncate text-[10px] font-medium uppercase tracking-wider text-[#5F5754] sm:text-[11px]">
           {product.categoryName} · {product.subCategoryName}
         </p>
         <Link
           href={`/product/${product.slug}`}
-          className="mt-1 line-clamp-2 font-display text-sm font-semibold leading-snug text-[#222222] transition hover:text-[#3B1642] sm:text-base"
+          className="mt-1 line-clamp-2 font-display text-xs font-semibold leading-snug text-[#222222] transition hover:text-[#3B1642] sm:text-base"
         >
           {product.title}
         </Link>
@@ -111,12 +111,12 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        <div className="mt-auto flex items-baseline gap-2 pt-3">
-          <span className="text-base font-bold text-[#3B1642] sm:text-lg">
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-2.5 sm:pt-3">
+          <span className="text-sm font-bold text-[#3B1642] sm:text-lg">
             {formatINR(product.minPrice)}
           </span>
           {product.minMrp > product.minPrice && (
-            <span className="text-xs text-[#8A807A] line-through">
+            <span className="text-[11px] text-[#8A807A] line-through sm:text-xs">
               {formatINR(product.minMrp)}
             </span>
           )}

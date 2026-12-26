@@ -20,6 +20,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 interface AdminUser {
   id: string;
@@ -81,8 +82,8 @@ export default function AdminDashboardLayout({ children }: { children: React.Rea
     <>
       <div className="flex items-center justify-between border-b border-white/10 p-5">
         <div>
-          <p className="font-display text-xl font-semibold text-[#FBF7F0]">Hani Life Style</p>
-          <p className="mt-1 inline-block rounded-full bg-[#E8892B]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FBD3A4]">
+          <BrandLogo inverted compact size="sm" />
+          <p className="mt-2 inline-block rounded-full bg-[#E8892B]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FBD3A4]">
             {admin.role} Panel
           </p>
         </div>

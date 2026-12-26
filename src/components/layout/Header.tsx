@@ -84,30 +84,30 @@ export function Header() {
     <header className="no-print sticky top-0 z-40 border-b border-[#E6DCD0] bg-[#FBF7F0]/95 backdrop-blur-md">
       {/* Top Announcement Bar */}
       <div className="bg-[#3B1642] text-[#FBF7F0]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs sm:px-6">
-          <p className="flex items-center gap-1.5 font-medium tracking-wide">
-            <MapPin className="h-3.5 w-3.5 text-[#E8892B]" />
-            <span>{BRAND.locationShort}</span>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-6 sm:py-2 sm:text-xs">
+          <p className="flex min-w-0 items-center gap-1 font-medium tracking-wide sm:gap-1.5">
+            <MapPin className="h-3 w-3 shrink-0 text-[#E8892B] sm:h-3.5 sm:w-3.5" />
+            <span className="truncate">{BRAND.locationShort}</span>
             <span className="hidden text-[#E8892B] sm:inline">·</span>
             <span className="hidden sm:inline">{BRAND.tagline}</span>
           </p>
           <a
             href={BRAND.phoneHref}
-            className="inline-flex items-center gap-1.5 font-medium text-[#FBF7F0] transition hover:text-[#E8892B]"
+            className="inline-flex shrink-0 items-center gap-1 font-medium text-[#FBF7F0] transition hover:text-[#E8892B] sm:gap-1.5"
           >
-            <Phone className="h-3.5 w-3.5 text-[#E8892B]" />
+            <Phone className="h-3 w-3 text-[#E8892B] sm:h-3.5 sm:w-3.5" />
             <span>{BRAND.phoneDisplay}</span>
           </a>
         </div>
       </div>
 
       {/* Main Nav Row */}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[74px] sm:gap-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="rounded-lg p-2 text-[#222222] transition hover:bg-[#F2EADF] lg:hidden"
+            className="shrink-0 rounded-lg p-1.5 text-[#222222] transition hover:bg-[#F2EADF] sm:p-2 lg:hidden"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />

@@ -100,6 +100,34 @@ body {
   box-shadow: 0 20px 45px -16px rgba(59, 22, 66, 0.18), 0 4px 12px -4px rgba(34, 34, 34, 0.06);
 }
 
+/* 3D Logo depth + hover sheen sweep */
+.logo-3d-shell {
+  transform-style: preserve-3d;
+  perspective: 260px;
+}
+
+.group:hover .logo-3d-shell {
+  transform: perspective(260px) rotateY(-8deg) rotateX(6deg) translateY(-1px);
+}
+
+.logo-3d-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 244, 210, 0.5) 50%,
+    transparent 62%
+  );
+  transform: translateX(-70%);
+  transition: transform 0.65s ease;
+}
+
+.group:hover .logo-3d-sheen::after {
+  transform: translateX(70%);
+}
+
 /* Print helpers for invoice & packing slip */
 @media print {
   body {

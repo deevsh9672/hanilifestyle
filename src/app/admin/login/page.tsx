@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#3B1642] px-4 py-12">
       <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#FBF7F0] p-8 shadow-editorial-lg">
         <div className="flex justify-center">
-          <BrandLogo />
+          <BrandLogo size="lg" />
         </div>
         <div className="mt-6 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EDF5] px-3 py-1 text-xs font-semibold text-[#3B1642]">
