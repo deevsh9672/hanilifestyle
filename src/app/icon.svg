@@ -1,34 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
   <defs>
-    <linearGradient id="rim" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE6AE" />
-      <stop offset="30%" stop-color="#F2A94F" />
+    <linearGradient id="rim" x1="6" y1="4" x2="74" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0C4" />
+      <stop offset="30%" stop-color="#F4B257" />
       <stop offset="60%" stop-color="#E8892B" />
-      <stop offset="100%" stop-color="#A95810" />
+      <stop offset="100%" stop-color="#9E4E0D" />
     </linearGradient>
-    <radialGradient id="core" cx="36%" cy="28%" r="76%">
-      <stop offset="0%" stop-color="#652771" />
-      <stop offset="50%" stop-color="#3B1642" />
-      <stop offset="100%" stop-color="#1D0821" />
+    <radialGradient id="core" cx="34%" cy="26%" r="78%">
+      <stop offset="0%" stop-color="#6D2A7A" />
+      <stop offset="48%" stop-color="#3B1642" />
+      <stop offset="100%" stop-color="#1B061F" />
     </radialGradient>
-    <linearGradient id="gold" x1="18" y1="14" x2="46" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFF0C7" />
-      <stop offset="35%" stop-color="#F8C66B" />
+    <linearGradient id="gold" x1="16" y1="22" x2="64" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4D2" />
+      <stop offset="35%" stop-color="#F9CA72" />
       <stop offset="65%" stop-color="#E8892B" />
-      <stop offset="100%" stop-color="#B45E12" />
+      <stop offset="100%" stop-color="#B55D12" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rim)" />
-  <rect x="5" y="5" width="54" height="54" rx="13" fill="url(#core)" />
-  <path d="M32 11.5L35 15L32 18L29 15L32 11.5Z" fill="url(#gold)" />
-  <g transform="translate(1.5, 2.2)" fill="#1A061E" opacity="0.85">
-    <path d="M18.5 21H25.2V31.8H38.8V21H45.5V48.5H38.8V36.8H25.2V48.5H18.5V21Z" />
+  <rect x="2" y="2" width="76" height="76" rx="20" fill="url(#rim)" />
+  <rect x="5.5" y="5.5" width="69" height="69" rx="16.5" fill="url(#core)" />
+  <g stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 14C41.8 14 43 15.1 43 16.6C43 17.8 42.1 18.6 40 19.6V21.5" />
+    <path d="M27 25.5L40 21.3L53 25.5" />
   </g>
-  <g fill="url(#gold)">
-    <path d="M18.5 21H25.2V31.8H38.8V21H45.5V48.5H38.8V36.8H25.2V48.5H18.5V21Z" />
-    <rect x="16" y="20" width="11.7" height="2.4" rx="1.2" />
-    <rect x="36.3" y="20" width="11.7" height="2.4" rx="1.2" />
-    <rect x="16" y="47" width="11.7" height="2.4" rx="1.2" />
-    <rect x="36.3" y="47" width="11.7" height="2.4" rx="1.2" />
-  </g>
+  <text x="41.2" y="53.6" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="26" letter-spacing="1.5" fill="#120416">HLS</text>
+  <text x="40" y="52" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="26" letter-spacing="1.5" fill="url(#gold)">HLS</text>
+  <path d="M22 60H36M44 60H58" stroke="url(#gold)" stroke-width="1" stroke-linecap="round" />
 </svg>

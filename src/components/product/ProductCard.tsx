@@ -20,7 +20,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const inStock = product.totalStock > 0;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E6DCD0] bg-white shadow-editorial transition duration-300 hover:-translate-y-0.5 hover:shadow-editorial-lg">
+    <article className="card-luxury-hover group relative flex flex-col overflow-hidden rounded-2xl border border-[#E6DCD0] bg-white shadow-editorial">
       {/* Image */}
       <div className="relative aspect-[3/4] overflow-hidden bg-[#F2EADF]">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">

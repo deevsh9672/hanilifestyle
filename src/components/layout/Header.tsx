@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -37,7 +38,21 @@ export function Header() {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [searching, setSearching] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const trimmed = query.trim();
@@ -275,82 +290,98 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/45 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <aside className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-[#FBF7F0] p-5 shadow-editorial-lg">
-            <div className="flex items-center justify-between border-b border-[#E6DCD0] pb-4">
-              <BrandLogo compact />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-[#222222] hover:bg-[#F2EADF]"
-                aria-label="Close menu"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+      {/* Mobile Drawer rendered via portal so sticky backdrop-blur header never clips it */}
+      {mounted &&
+        mobileMenuOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] flex lg:hidden">
+            <div
+              className="fixed inset-0 bg-[#1B061F]/60 backdrop-blur-xs transition-opacity"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <aside className="animate-drawer-in relative z-10 flex h-[100dvh] w-[82vw] max-w-xs flex-col bg-[#FBF7F0] shadow-editorial-lg">
+              <div className="flex shrink-0 items-center justify-between border-b border-[#E6DCD0] bg-white px-5 py-4">
+                <BrandLogo compact size="sm" />
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-full bg-[#F3EDF5] p-2 text-[#3B1642] transition hover:bg-[#3B1642] hover:text-white"
+                  aria-label="Close menu"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
-            <form onSubmit={handleSearchSubmit} className="relative mt-4">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5F5754]" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search products..."
-                className="w-full rounded-full border border-[#E6DCD0] bg-white py-2.5 pr-4 pl-10 text-sm focus:border-[#3B1642] focus:outline-none"
-              />
-            </form>
+              <div className="flex-1 overflow-y-auto px-5 py-4">
+                <form onSubmit={handleSearchSubmit} className="relative">
+                  <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5F5754]" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search kurtis, shirts, kids..."
+                    className="w-full rounded-full border border-[#E6DCD0] bg-white py-2.5 pr-4 pl-10 text-sm focus:border-[#3B1642] focus:outline-none"
+                  />
+                </form>
 
-            <div className="mt-5 space-y-4">
-              {CATEGORY_TREE.map((cat) => (
-                <div key={cat.slug} className="border-b border-[#E6DCD0] pb-3">
-                  <Link
-                    href={`/category/${cat.slug}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block font-display text-lg font-semibold text-[#3B1642]"
-                  >
-                    {cat.name}
-                  </Link>
-                  <div className="mt-2 grid grid-cols-2 gap-1.5">
-                    {cat.subCategories.map((sub) => (
+                <div className="mt-5 space-y-4">
+                  {CATEGORY_TREE.map((cat) => (
+                    <div key={cat.slug} className="border-b border-[#E6DCD0] pb-3.5">
                       <Link
-                        key={sub.slug}
-                        href={`/category/${sub.slug}`}
+                        href={`/category/${cat.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="rounded-lg px-2 py-1.5 text-sm text-[#5F5754] hover:bg-white hover:text-[#3B1642]"
+                        className="flex items-center justify-between font-display text-lg font-semibold text-[#3B1642]"
                       >
-                        {sub.name}
+                        <span>{cat.name}</span>
+                        <span className="text-xs font-sans font-semibold text-[#E8892B]">All →</span>
                       </Link>
-                    ))}
+                      <div className="mt-2 grid grid-cols-2 gap-1.5">
+                        {cat.subCategories.map((sub) => (
+                          <Link
+                            key={sub.slug}
+                            href={`/category/${sub.slug}`}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="rounded-xl border border-[#E6DCD0]/70 bg-white px-2.5 py-2 text-xs font-medium text-[#3B3330] transition hover:border-[#3B1642] hover:text-[#3B1642]"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="flex flex-col gap-1.5 pt-1 text-sm font-medium">
+                    <Link href="/shop?tag=festive" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-2 py-2 text-[#222222] hover:bg-white">
+                      Festive & Wedding Edit
+                    </Link>
+                    <Link href="/shop?tag=winter" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-2 py-2 text-[#222222] hover:bg-white">
+                      Winter Collection
+                    </Link>
+                    <Link href="/shop?tag=offer" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-2 py-2 font-semibold text-[#C96E16] hover:bg-[#FDF1E3]">
+                      Offers & Coupons
+                    </Link>
+                    <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-2 py-2 text-[#222222] hover:bg-white">
+                      About Hani Life Style
+                    </Link>
+                    <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-2 py-2 text-[#222222] hover:bg-white">
+                      Contact & Store Map
+                    </Link>
+                    <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-2 py-2 text-xs text-[#5F5754] hover:bg-white">
+                      Admin / Staff Portal →
+                    </Link>
                   </div>
                 </div>
-              ))}
-              <div className="flex flex-col gap-2 pt-1 text-sm font-medium">
-                <Link href="/shop?tag=festive" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[#222222]">
-                  Festive & Wedding
-                </Link>
-                <Link href="/shop?tag=offer" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[#C96E16]">
-                  Offers & Deals
-                </Link>
-                <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[#222222]">
-                  About Us
-                </Link>
-                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[#222222]">
-                  Contact & Store Map
-                </Link>
-                <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="py-1 text-[#5F5754]">
-                  Admin Portal
-                </Link>
               </div>
-            </div>
-          </aside>
-        </div>
-      )}
+
+              <div className="shrink-0 border-t border-[#E6DCD0] bg-[#3B1642] px-5 py-3 text-xs text-[#FBF7F0]">
+                <p className="font-semibold text-[#F5C575]">{BRAND.locationShort}</p>
+                <a href={BRAND.phoneHref} className="mt-0.5 block opacity-90 hover:opacity-100">
+                  Call / WhatsApp: {BRAND.phoneDisplay}
+                </a>
+              </div>
+            </aside>
+          </div>,
+          document.body
+        )}
     </header>
   );
 }

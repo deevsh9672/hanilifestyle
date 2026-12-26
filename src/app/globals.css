@@ -128,6 +128,112 @@ body {
   transform: translateX(70%);
 }
 
+/* Infinite luxury marquee ticker */
+@keyframes hlsMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: hlsMarquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow ambient float for editorial accents */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 5s ease-in-out infinite;
+}
+
+/* Subtle Jaipur silk woven diamond backdrop */
+.bg-jaipur-weave {
+  background-color: #fbf7f0;
+  background-image:
+    radial-gradient(rgba(59, 22, 66, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(232, 137, 43, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Drawer slide-in animation */
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal helper */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Ken Burns zoom on active hero banner */
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 7s ease-out forwards;
+}
+
+/* Subtle card shine */
+.card-luxury-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.card-luxury-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 137, 43, 0.45);
+  box-shadow: 0 22px 45px -16px rgba(59, 22, 66, 0.2), 0 6px 14px -4px rgba(232, 137, 43, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-soft-float,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}
+
 /* Print helpers for invoice & packing slip */
 @media print {
   body {
