@@ -72,7 +72,11 @@ export async function POST(req: NextRequest) {
         orderNumber: order.orderNumber,
         status: "CONFIRMED",
         grandTotal: order.pricing.grandTotal,
-        note: "Your payment has been verified and our team in Sanganer is preparing your order.",
+        paymentMethod: "Razorpay (PAID)",
+        items: order.items,
+        shippingAddress: order.shippingAddress,
+        pricing: order.pricing,
+        note: "Your online payment has been verified and our team in Sanganer is preparing your order.",
       }),
     });
     order.emailLog.push({
@@ -81,8 +85,32 @@ export async function POST(req: NextRequest) {
       success: mail.success,
       error: mail.error || "",
     });
-    await order.save();
   }
+  const ownerEmail = process.env.OWNER_EMAIL;
+  if (ownerEmail && ownerEmail !== order.customerSnapshot?.email) {
+    const ownerMail = await sendEmail({
+      to: ownerEmail,
+      subject: `New PAID Order: ${order.orderNumber} (${order.customerSnapshot?.name || "Customer"})`,
+      html: buildOrderEmailHtml({
+        customerName: order.customerSnapshot?.name || "Customer",
+        orderNumber: order.orderNumber,
+        status: "CONFIRMED",
+        grandTotal: order.pricing.grandTotal,
+        paymentMethod: `Razorpay PAID (${razorpay_payment_id})`,
+        items: order.items,
+        shippingAddress: order.shippingAddress,
+        pricing: order.pricing,
+        isOwnerCopy: true,
+      }),
+    });
+    order.emailLog.push({
+      event: "OWNER_PAID_ORDER",
+      sentAt: new Date(),
+      success: ownerMail.success,
+      error: ownerMail.error || "",
+    });
+  }
+  await order.save();
 
   return NextResponse.json({ ok: true, orderNumber: order.orderNumber });
 }

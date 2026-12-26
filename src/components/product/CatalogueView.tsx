@@ -275,7 +275,7 @@ export function CatalogueView({
             id="sort-select"
             value={sort}
             onChange={(e) => updateParams({ sort: e.target.value })}
-            className="rounded-full border border-[#E6DCD0] bg-white px-4 py-2 text-xs font-semibold text-[#222222] focus:border-[#3B1642] focus:outline-none sm:text-sm"
+            className="shrink-0 whitespace-nowrap rounded-full border border-[#E6DCD0] bg-white px-4 py-2 text-xs font-semibold text-[#222222] focus:border-[#3B1642] focus:outline-none sm:text-sm"
           >
             <option value="newest">Sort: Newest</option>
             <option value="popular">Sort: Popular</option>

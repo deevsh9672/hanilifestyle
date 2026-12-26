@@ -26,6 +26,34 @@ export default function AdminSettingsPage() {
     lowStockThreshold: 5,
   });
   const [msg, setMsg] = useState("");
+  const [smtpStatus, setSmtpStatus] = useState<{ configured: boolean; host?: string; verify?: { ok: boolean; error?: string } } | null>(null);
+  const [testEmail, setTestEmail] = useState("");
+  const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [testingEmail, setTestingEmail] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/email-test", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) setSmtpStatus(d); })
+      .catch(() => null);
+  }, []);
+
+  async function sendTestEmail(e: React.FormEvent) {
+    e.preventDefault();
+    setTestingEmail(true);
+    setTestResult(null);
+    const res = await fetch("/api/admin/email-test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ to: testEmail }),
+    });
+    const d = await res.json();
+    setTestResult({
+      ok: res.ok && d.ok,
+      text: res.ok && d.ok ? `Test email delivered to ${testEmail}!` : d.error || "Failed to send email.",
+    });
+    setTestingEmail(false);
+  }
 
   useEffect(() => {
     fetch("/api/admin/settings", { cache: "no-store" })
@@ -99,6 +127,55 @@ export default function AdminSettingsPage() {
           </button>
         </div>
       </form>
+
+      {/* Email / SMTP Diagnostics */}
+      <div className="rounded-3xl border border-[#E6DCD0] bg-white p-6 shadow-editorial">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-xl font-semibold text-[#3B1642]">
+            Order Notification Email (SMTP)
+          </h2>
+          {smtpStatus && (
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                smtpStatus.configured && smtpStatus.verify?.ok
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-amber-50 text-amber-800"
+              }`}
+            >
+              {smtpStatus.configured && smtpStatus.verify?.ok
+                ? `Connected (${smtpStatus.host})`
+                : smtpStatus.configured
+                ? "Configured — Verify Failed"
+                : "Not Configured (Add SMTP_USER & SMTP_PASS)"}
+            </span>
+          )}
+        </div>
+        <p className="mt-2 text-xs text-[#5F5754]">
+          Sends itemized HTML emails to customers & store owner on order placement, confirmation, packing, shipping, out for delivery, delivery, cancellation, and refund.
+        </p>
+        <form onSubmit={sendTestEmail} className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <input
+            required
+            type="email"
+            placeholder="recipient@example.com"
+            value={testEmail}
+            onChange={(e) => setTestEmail(e.target.value)}
+            className="flex-1 rounded-xl border border-[#E6DCD0] bg-[#FBF7F0] px-3.5 py-2.5 text-sm focus:border-[#3B1642] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={testingEmail}
+            className="rounded-full bg-[#E8892B] px-5 py-2.5 text-xs font-semibold text-[#2A0E30] disabled:opacity-50"
+          >
+            {testingEmail ? "Sending..." : "Send Test Email"}
+          </button>
+        </form>
+        {testResult && (
+          <p className={`mt-2 text-xs font-medium ${testResult.ok ? "text-emerald-700" : "text-rose-700"}`}>
+            {testResult.text}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

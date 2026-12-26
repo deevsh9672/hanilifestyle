@@ -69,13 +69,17 @@ export async function POST(req: NextRequest) {
   }
 
   const mongoSession = await mongoose.startSession();
-  let createdOrder: {
+  interface CreatedOrderInfo {
     _id: mongoose.Types.ObjectId;
     orderNumber: string;
     grandTotal: number;
     customerEmail: string;
     customerName: string;
-  } | null = null;
+    items: Array<{ title: string; colour: string; size: string; sku: string; quantity: number; lineTotal: number }>;
+    shippingAddress: { fullName: string; phone: string; line1: string; line2: string; city: string; state: string; pincode: string };
+    pricing: { subtotal: number; couponCode: string | null; couponDiscount: number; shippingCharge: number; codCharge: number };
+  }
+  let createdOrder: CreatedOrderInfo | null = null;
   let razorpayOrderId: string | null = null;
 
   try {
@@ -275,6 +279,30 @@ export async function POST(req: NextRequest) {
         grandTotal: pricing.grandTotal,
         customerEmail: userDoc.email || "",
         customerName: userDoc.name,
+        items: orderItems.map((it) => ({
+          title: it.title,
+          colour: it.colour,
+          size: it.size,
+          sku: it.sku,
+          quantity: it.quantity,
+          lineTotal: it.lineTotal,
+        })),
+        shippingAddress: {
+          fullName: address.fullName,
+          phone: address.phone,
+          line1: address.line1,
+          line2: address.line2 || "",
+          city: address.city,
+          state: address.state,
+          pincode: address.pincode,
+        },
+        pricing: {
+          subtotal: pricing.subtotal,
+          couponCode: pricing.couponCode,
+          couponDiscount: pricing.couponDiscount,
+          shippingCharge: pricing.shippingCharge,
+          codCharge: pricing.codCharge,
+        },
       };
     });
   } catch (err) {
@@ -288,36 +316,62 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Order creation failed" }, { status: 500 });
   }
 
-  const finalOrder = createdOrder as {
-    _id: mongoose.Types.ObjectId;
-    orderNumber: string;
-    grandTotal: number;
-    customerEmail: string;
-    customerName: string;
-  };
+  const finalOrder = createdOrder as CreatedOrderInfo;
 
-  if (paymentMethod === "COD" && finalOrder.customerEmail) {
-    const mail = await sendEmail({
-      to: finalOrder.customerEmail,
-      subject: `Order Placed: ${finalOrder.orderNumber} — Hani Life Style`,
-      html: buildOrderEmailHtml({
-        customerName: finalOrder.customerName,
-        orderNumber: finalOrder.orderNumber,
-        status: "PLACED",
-        grandTotal: finalOrder.grandTotal,
-        note: "Thank you for shopping with Hani Life Style! We will confirm and pack your order shortly.",
-      }),
-    });
-    await Order.findByIdAndUpdate(finalOrder._id, {
-      $push: {
-        emailLog: {
-          event: "PLACED",
-          sentAt: new Date(),
-          success: mail.success,
-          error: mail.error || "",
-        },
-      },
-    });
+  if (paymentMethod === "COD") {
+    const logs: Array<{ event: string; sentAt: Date; success: boolean; error: string }> = [];
+    if (finalOrder.customerEmail) {
+      const mail = await sendEmail({
+        to: finalOrder.customerEmail,
+        subject: `Order Placed: ${finalOrder.orderNumber} — Hani Life Style`,
+        html: buildOrderEmailHtml({
+          customerName: finalOrder.customerName,
+          orderNumber: finalOrder.orderNumber,
+          status: "PLACED",
+          grandTotal: finalOrder.grandTotal,
+          paymentMethod: "Cash on Delivery (COD)",
+          items: finalOrder.items,
+          shippingAddress: finalOrder.shippingAddress,
+          pricing: finalOrder.pricing,
+          note: "Thank you for shopping with Hani Life Style! Our Sanganer store team will confirm and pack your order shortly.",
+        }),
+      });
+      logs.push({
+        event: "PLACED",
+        sentAt: new Date(),
+        success: mail.success,
+        error: mail.error || "",
+      });
+    }
+    const ownerEmail = process.env.OWNER_EMAIL || settings.email;
+    if (ownerEmail && ownerEmail !== finalOrder.customerEmail) {
+      const ownerMail = await sendEmail({
+        to: ownerEmail,
+        subject: `New COD Order: ${finalOrder.orderNumber} (${finalOrder.customerName})`,
+        html: buildOrderEmailHtml({
+          customerName: finalOrder.customerName,
+          orderNumber: finalOrder.orderNumber,
+          status: "PLACED",
+          grandTotal: finalOrder.grandTotal,
+          paymentMethod: "Cash on Delivery (COD)",
+          items: finalOrder.items,
+          shippingAddress: finalOrder.shippingAddress,
+          pricing: finalOrder.pricing,
+          isOwnerCopy: true,
+        }),
+      });
+      logs.push({
+        event: "OWNER_NEW_ORDER",
+        sentAt: new Date(),
+        success: ownerMail.success,
+        error: ownerMail.error || "",
+      });
+    }
+    if (logs.length > 0) {
+      await Order.findByIdAndUpdate(finalOrder._id, {
+        $push: { emailLog: { $each: logs } },
+      });
+    }
   }
 
   return NextResponse.json({

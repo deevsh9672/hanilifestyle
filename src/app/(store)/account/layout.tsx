@@ -57,8 +57,53 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <aside className="no-print lg:col-span-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        {/* Mobile Horizontal Pill Nav */}
+        <div className="no-print lg:hidden">
+          <div className="mb-3 flex items-center justify-between rounded-2xl border border-[#E6DCD0] bg-white px-4 py-3 shadow-editorial">
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#E8892B]">
+                Account
+              </p>
+              <p className="truncate font-display text-lg font-semibold text-[#3B1642]">
+                {user.name}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Out
+            </button>
+          </div>
+          <nav className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+            {NAV_ITEMS.map((item) => {
+              const active = item.exact
+                ? pathname === item.href
+                : pathname.startsWith(item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+                    active
+                      ? "border-[#3B1642] bg-[#3B1642] text-[#FBF7F0]"
+                      : "border-[#E6DCD0] bg-white text-[#222222]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Desktop Sidebar */}
+        <aside className="no-print hidden lg:col-span-3 lg:block">
           <div className="rounded-3xl border border-[#E6DCD0] bg-white p-5 shadow-editorial">
             <div className="border-b border-[#E6DCD0] pb-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#E8892B]">

@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#CFC2D4] sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#CFC2D4] sm:flex-row lg:pr-20">
           <p>© {year} {BRAND.name}. All rights reserved. Clothing store in Sanganer, Jaipur.</p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md border border-white/20 px-2.5 py-1">UPI</span>

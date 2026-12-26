@@ -83,9 +83,18 @@ async function seed() {
   }
 
   // 4. Sample Products (clearly flagged isSample: true, ZERO invented reviews)
+  let updatedImages = 0;
+  let inserted = 0;
   for (const sample of SAMPLE_PRODUCTS) {
     const exists = await Product.findOne({ slug: sample.slug });
-    if (exists) continue;
+    if (exists) {
+      if (exists.isSample) {
+        exists.images = sample.images;
+        await exists.save();
+        updatedImages += 1;
+      }
+      continue;
+    }
     await Product.create({
       title: sample.title,
       slug: sample.slug,
@@ -114,8 +123,9 @@ async function seed() {
       isFeatured: sample.isFeatured,
       isActive: true,
     });
+    inserted += 1;
   }
-  console.log("✓ Sample products ready (isSample: true, no invented reviews)");
+  console.log(`✓ Sample products ready (${inserted} inserted, ${updatedImages} photos refreshed; no invented reviews)`);
 
   // 5. Sample Coupons
   await Coupon.findOneAndUpdate(

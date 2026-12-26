@@ -155,7 +155,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Weekend",
     sizeGuideType: "MEN",
     collectionTags: ["new-arrival", "offer"],
-    images: [{ url: "/images/prod-shirt-denim.jpg", alt: "Plum Piqué Classic Polo T-Shirt", colour: "Deep Plum" }],
+    images: [{ url: "/images/prod-men-tshirt.jpg", alt: "Plum Piqué Classic Polo T-Shirt", colour: "Deep Plum" }],
     variants: [
       { sku: "HLS-M-TS-PLM-M", colour: "Deep Plum", colourHex: "#3B1642", size: "M", mrp: 999, sellingPrice: 649, stock: 24 },
       { sku: "HLS-M-TS-PLM-L", colour: "Deep Plum", colourHex: "#3B1642", size: "L", mrp: 999, sellingPrice: 649, stock: 28 },
@@ -184,7 +184,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Everyday Casual",
     sizeGuideType: "MEN",
     collectionTags: ["best-seller"],
-    images: [{ url: "/images/cat-men.jpg", alt: "Charcoal Heavyweight Crew-Neck Tee", colour: "Charcoal" }],
+    images: [{ url: "/images/prod-men-tshirt.jpg", alt: "Charcoal Heavyweight Crew-Neck Tee", colour: "Charcoal" }],
     variants: [
       { sku: "HLS-M-TS-CW-S", colour: "Charcoal", colourHex: "#222222", size: "S", mrp: 799, sellingPrice: 499, stock: 20 },
       { sku: "HLS-M-TS-CW-M", colour: "Charcoal", colourHex: "#222222", size: "M", mrp: 799, sellingPrice: 499, stock: 30 },
@@ -215,7 +215,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Smart Casual",
     sizeGuideType: "MEN",
     collectionTags: ["best-seller", "new-arrival"],
-    images: [{ url: "/images/prod-shirt-denim.jpg", alt: "Dark Indigo Stretch Slim-Fit Jeans", colour: "Indigo" }],
+    images: [{ url: "/images/prod-men-jeans.jpg", alt: "Dark Indigo Stretch Slim-Fit Jeans", colour: "Indigo" }],
     variants: [
       { sku: "HLS-M-JN-IND-30", colour: "Indigo", colourHex: "#263B59", size: "30", mrp: 2299, sellingPrice: 1499, stock: 16 },
       { sku: "HLS-M-JN-IND-32", colour: "Indigo", colourHex: "#263B59", size: "32", mrp: 2299, sellingPrice: 1499, stock: 24 },
@@ -244,7 +244,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Daily Wear / Outing",
     sizeGuideType: "MEN",
     collectionTags: ["offer"],
-    images: [{ url: "/images/prod-shirt-denim.jpg", alt: "Charcoal Tapered Everyday Denim Jeans", colour: "Charcoal" }],
+    images: [{ url: "/images/prod-men-jeans.jpg", alt: "Charcoal Tapered Everyday Denim Jeans", colour: "Charcoal" }],
     variants: [
       { sku: "HLS-M-JN-CHR-30", colour: "Charcoal", colourHex: "#222222", size: "30", mrp: 2199, sellingPrice: 1399, stock: 14 },
       { sku: "HLS-M-JN-CHR-32", colour: "Charcoal", colourHex: "#222222", size: "32", mrp: 2199, sellingPrice: 1399, stock: 18 },
@@ -274,7 +274,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Office / Formal",
     sizeGuideType: "MEN",
     collectionTags: ["new-arrival"],
-    images: [{ url: "/images/cat-men.jpg", alt: "Tailored Charcoal Formal Pleated Trousers", colour: "Charcoal" }],
+    images: [{ url: "/images/prod-men-trousers.jpg", alt: "Tailored Charcoal Formal Pleated Trousers", colour: "Charcoal" }],
     variants: [
       { sku: "HLS-M-TR-CHR-30", colour: "Charcoal", colourHex: "#222222", size: "30", mrp: 1999, sellingPrice: 1349, stock: 12 },
       { sku: "HLS-M-TR-CHR-32", colour: "Charcoal", colourHex: "#222222", size: "32", mrp: 1999, sellingPrice: 1349, stock: 20 },
@@ -303,7 +303,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Smart Casual / Travel",
     sizeGuideType: "MEN",
     collectionTags: ["best-seller"],
-    images: [{ url: "/images/prod-shirt-denim.jpg", alt: "Warm Sand Cotton Stretch Chinos", colour: "Ivory" }],
+    images: [{ url: "/images/prod-men-trousers.jpg", alt: "Warm Sand Cotton Stretch Chinos", colour: "Ivory" }],
     variants: [
       { sku: "HLS-M-TR-SND-30", colour: "Ivory", colourHex: "#E8DCC8", size: "30", mrp: 1799, sellingPrice: 1199, stock: 15 },
       { sku: "HLS-M-TR-SND-32", colour: "Ivory", colourHex: "#E8DCC8", size: "32", mrp: 1799, sellingPrice: 1199, stock: 22 },
@@ -520,7 +520,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Festive / Party",
     sizeGuideType: "WOMEN",
     collectionTags: ["festive", "wedding", "new-arrival"],
-    images: [{ url: "/images/prod-kurti-set.jpg", alt: "Plum & Zari Embroidered Anarkali Suit Set", colour: "Deep Plum" }],
+    images: [{ url: "/images/prod-women-suit.jpg", alt: "Plum & Zari Embroidered Anarkali Suit Set", colour: "Deep Plum" }],
     variants: [
       { sku: "HLS-W-ST-PLM-S", colour: "Deep Plum", colourHex: "#3B1642", size: "S", mrp: 4499, sellingPrice: 2999, stock: 10 },
       { sku: "HLS-W-ST-PLM-M", colour: "Deep Plum", colourHex: "#3B1642", size: "M", mrp: 4499, sellingPrice: 2999, stock: 14 },
@@ -549,7 +549,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Daywear / Casual Festive",
     sizeGuideType: "WOMEN",
     collectionTags: ["best-seller"],
-    images: [{ url: "/images/cat-women.jpg", alt: "Ivory Mul Cotton Salwar Suit", colour: "Ivory" }],
+    images: [{ url: "/images/prod-women-suit.jpg", alt: "Ivory Mul Cotton Salwar Suit", colour: "Ivory" }],
     variants: [
       { sku: "HLS-W-ST-IVR-M", colour: "Ivory", colourHex: "#FBF7F0", size: "M", mrp: 2799, sellingPrice: 1899, stock: 16 },
       { sku: "HLS-W-ST-IVR-L", colour: "Ivory", colourHex: "#FBF7F0", size: "L", mrp: 2799, sellingPrice: 1899, stock: 18 },
@@ -699,7 +699,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Resort / Brunch",
     sizeGuideType: "WOMEN",
     collectionTags: ["new-arrival", "best-seller"],
-    images: [{ url: "/images/hero-sanganer.jpg", alt: "Jaipur Print Tiered Cotton Midi Dress", colour: "Orange Gold" }],
+    images: [{ url: "/images/prod-women-dress.jpg", alt: "Jaipur Print Tiered Cotton Midi Dress", colour: "Orange Gold" }],
     variants: [
       { sku: "HLS-W-DR-GLD-XS", colour: "Orange Gold", colourHex: "#E8892B", size: "XS", mrp: 2199, sellingPrice: 1499, stock: 10 },
       { sku: "HLS-W-DR-GLD-S", colour: "Orange Gold", colourHex: "#E8892B", size: "S", mrp: 2199, sellingPrice: 1499, stock: 14 },
@@ -728,7 +728,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Evening",
     sizeGuideType: "WOMEN",
     collectionTags: ["new-arrival"],
-    images: [{ url: "/images/prod-kurti-set.jpg", alt: "Ivory Linen Wrap-Front Maxi Dress", colour: "Ivory" }],
+    images: [{ url: "/images/prod-women-dress.jpg", alt: "Ivory Linen Wrap-Front Maxi Dress", colour: "Ivory" }],
     variants: [
       { sku: "HLS-W-DR-IVR-S", colour: "Ivory", colourHex: "#FBF7F0", size: "S", mrp: 2499, sellingPrice: 1699, stock: 11 },
       { sku: "HLS-W-DR-IVR-M", colour: "Ivory", colourHex: "#FBF7F0", size: "M", mrp: 2499, sellingPrice: 1699, stock: 15 },
@@ -758,7 +758,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / College / Work",
     sizeGuideType: "WOMEN",
     collectionTags: ["new-arrival", "offer"],
-    images: [{ url: "/images/prod-kurti-set.jpg", alt: "Embroidered Ivory Peplum Cotton Top", colour: "Ivory" }],
+    images: [{ url: "/images/prod-women-top.jpg", alt: "Embroidered Ivory Peplum Cotton Top", colour: "Ivory" }],
     variants: [
       { sku: "HLS-W-TP-IVR-S", colour: "Ivory", colourHex: "#FBF7F0", size: "S", mrp: 1199, sellingPrice: 799, stock: 18 },
       { sku: "HLS-W-TP-IVR-M", colour: "Ivory", colourHex: "#FBF7F0", size: "M", mrp: 1199, sellingPrice: 799, stock: 22 },
@@ -786,7 +786,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Office / Dinner",
     sizeGuideType: "WOMEN",
     collectionTags: ["new-arrival"],
-    images: [{ url: "/images/cat-women.jpg", alt: "Deep Plum Pleated Satin Blouse", colour: "Deep Plum" }],
+    images: [{ url: "/images/prod-women-top.jpg", alt: "Deep Plum Pleated Satin Blouse", colour: "Deep Plum" }],
     variants: [
       { sku: "HLS-W-TP-PLM-S", colour: "Deep Plum", colourHex: "#3B1642", size: "S", mrp: 1399, sellingPrice: 899, stock: 14 },
       { sku: "HLS-W-TP-PLM-M", colour: "Deep Plum", colourHex: "#3B1642", size: "M", mrp: 1399, sellingPrice: 899, stock: 18 },
@@ -816,7 +816,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Travel",
     sizeGuideType: "WOMEN",
     collectionTags: ["new-arrival", "best-seller"],
-    images: [{ url: "/images/prod-shirt-denim.jpg", alt: "High-Rise Dark Indigo Wide-Leg Jeans", colour: "Indigo" }],
+    images: [{ url: "/images/prod-women-jeans.jpg", alt: "High-Rise Dark Indigo Wide-Leg Jeans", colour: "Indigo" }],
     variants: [
       { sku: "HLS-W-JN-IND-26", colour: "Indigo", colourHex: "#263B59", size: "26", mrp: 2199, sellingPrice: 1449, stock: 12 },
       { sku: "HLS-W-JN-IND-28", colour: "Indigo", colourHex: "#263B59", size: "28", mrp: 2199, sellingPrice: 1449, stock: 18 },
@@ -845,7 +845,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Smart Casual / Daywear",
     sizeGuideType: "WOMEN",
     collectionTags: ["offer"],
-    images: [{ url: "/images/prod-shirt-denim.jpg", alt: "Ivory Cream Straight Ankle-Fit Jeans", colour: "Ivory" }],
+    images: [{ url: "/images/prod-women-jeans.jpg", alt: "Ivory Cream Straight Ankle-Fit Jeans", colour: "Ivory" }],
     variants: [
       { sku: "HLS-W-JN-IVR-28", colour: "Ivory", colourHex: "#FBF7F0", size: "28", mrp: 1999, sellingPrice: 1299, stock: 14 },
       { sku: "HLS-W-JN-IVR-30", colour: "Ivory", colourHex: "#FBF7F0", size: "30", mrp: 1999, sellingPrice: 1299, stock: 16 },
@@ -936,7 +936,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Everyday / Play / Outings",
     sizeGuideType: "KIDS",
     collectionTags: ["new-arrival", "best-seller"],
-    images: [{ url: "/images/cat-kids.jpg", alt: "Boys Casual Cotton Shirt & Shorts Co-ord", colour: "Ivory" }],
+    images: [{ url: "/images/prod-kids-boys.jpg", alt: "Boys Casual Cotton Shirt & Shorts Co-ord", colour: "Ivory" }],
     variants: [
       { sku: "HLS-K-BY-CS-23Y", colour: "Ivory", colourHex: "#FBF7F0", size: "2-3Y", mrp: 1299, sellingPrice: 849, stock: 12 },
       { sku: "HLS-K-BY-CS-45Y", colour: "Ivory", colourHex: "#FBF7F0", size: "4-5Y", mrp: 1299, sellingPrice: 849, stock: 16 },
@@ -965,7 +965,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Weekend",
     sizeGuideType: "KIDS",
     collectionTags: ["offer"],
-    images: [{ url: "/images/cat-kids.jpg", alt: "Boys Orange-Gold Tee & Denim Set", colour: "Orange Gold" }],
+    images: [{ url: "/images/prod-kids-boys.jpg", alt: "Boys Orange-Gold Tee & Denim Set", colour: "Orange Gold" }],
     variants: [
       { sku: "HLS-K-BY-DN-45Y", colour: "Orange Gold", colourHex: "#E8892B", size: "4-5Y", mrp: 1199, sellingPrice: 799, stock: 14 },
       { sku: "HLS-K-BY-DN-67Y", colour: "Orange Gold", colourHex: "#E8892B", size: "6-7Y", mrp: 1199, sellingPrice: 799, stock: 16 },
@@ -995,7 +995,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Party / Casual Festive",
     sizeGuideType: "KIDS",
     collectionTags: ["new-arrival", "best-seller"],
-    images: [{ url: "/images/cat-kids.jpg", alt: "Girls Ivory Floral Cotton Twirl Frock", colour: "Ivory" }],
+    images: [{ url: "/images/prod-kids-girls.jpg", alt: "Girls Ivory Floral Cotton Twirl Frock", colour: "Ivory" }],
     variants: [
       { sku: "HLS-K-GR-FR-23Y", colour: "Ivory", colourHex: "#FBF7F0", size: "2-3Y", mrp: 1499, sellingPrice: 999, stock: 12 },
       { sku: "HLS-K-GR-FR-45Y", colour: "Ivory", colourHex: "#FBF7F0", size: "4-5Y", mrp: 1499, sellingPrice: 999, stock: 15 },
@@ -1024,7 +1024,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Casual / Birthday",
     sizeGuideType: "KIDS",
     collectionTags: ["offer"],
-    images: [{ url: "/images/hero-sanganer.jpg", alt: "Girls Blush Marigold Tiered Dress", colour: "Orange Gold" }],
+    images: [{ url: "/images/prod-kids-girls.jpg", alt: "Girls Blush Marigold Tiered Dress", colour: "Orange Gold" }],
     variants: [
       { sku: "HLS-K-GR-TR-23Y", colour: "Orange Gold", colourHex: "#E8892B", size: "2-3Y", mrp: 1299, sellingPrice: 849, stock: 14 },
       { sku: "HLS-K-GR-TR-45Y", colour: "Orange Gold", colourHex: "#E8892B", size: "4-5Y", mrp: 1299, sellingPrice: 849, stock: 16 },
@@ -1054,7 +1054,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Daily Wear / Gifting",
     sizeGuideType: "INFANT",
     collectionTags: ["new-arrival", "best-seller"],
-    images: [{ url: "/images/cat-kids.jpg", alt: "Organic Cotton Muslin Infant Romper Set", colour: "Ivory" }],
+    images: [{ url: "/images/prod-kids-infant.jpg", alt: "Organic Cotton Muslin Infant Romper Set", colour: "Ivory" }],
     variants: [
       { sku: "HLS-K-IN-RM-03M", colour: "Ivory", colourHex: "#FBF7F0", size: "0-3M", mrp: 899, sellingPrice: 599, stock: 18 },
       { sku: "HLS-K-IN-RM-36M", colour: "Ivory", colourHex: "#FBF7F0", size: "3-6M", mrp: 899, sellingPrice: 599, stock: 22 },
@@ -1082,7 +1082,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Daily / Gifting",
     sizeGuideType: "INFANT",
     collectionTags: ["new-arrival"],
-    images: [{ url: "/images/cat-kids.jpg", alt: "Infant Festive Soft Cotton Jabla Gift Pack", colour: "Orange Gold" }],
+    images: [{ url: "/images/prod-kids-infant.jpg", alt: "Infant Festive Soft Cotton Jabla Gift Pack", colour: "Orange Gold" }],
     variants: [
       { sku: "HLS-K-IN-JB-03M", colour: "Orange Gold", colourHex: "#E8892B", size: "0-3M", mrp: 999, sellingPrice: 699, stock: 15 },
       { sku: "HLS-K-IN-JB-36M", colour: "Orange Gold", colourHex: "#E8892B", size: "3-6M", mrp: 999, sellingPrice: 699, stock: 18 },
@@ -1171,7 +1171,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Winter School / Everyday",
     sizeGuideType: "KIDS",
     collectionTags: ["winter", "new-arrival"],
-    images: [{ url: "/images/prod-winter.jpg", alt: "Kids Cozy Knitted Cardigan Sweater", colour: "Deep Plum" }],
+    images: [{ url: "/images/prod-kids-winter.jpg", alt: "Kids Cozy Knitted Cardigan Sweater", colour: "Deep Plum" }],
     variants: [
       { sku: "HLS-K-WN-CD-23Y", colour: "Deep Plum", colourHex: "#3B1642", size: "2-3Y", mrp: 1499, sellingPrice: 999, stock: 12 },
       { sku: "HLS-K-WN-CD-45Y", colour: "Deep Plum", colourHex: "#3B1642", size: "4-5Y", mrp: 1499, sellingPrice: 999, stock: 15 },
@@ -1199,7 +1199,7 @@ const PRODUCT_SEEDS: ProductSeed[] = [
     occasion: "Winter Travel / Play",
     sizeGuideType: "KIDS",
     collectionTags: ["winter", "offer"],
-    images: [{ url: "/images/prod-winter.jpg", alt: "Kids Fleece-Lined Quilted Jacket", colour: "Orange Gold" }],
+    images: [{ url: "/images/prod-kids-winter.jpg", alt: "Kids Fleece-Lined Quilted Jacket", colour: "Orange Gold" }],
     variants: [
       { sku: "HLS-K-WN-JK-45Y", colour: "Orange Gold", colourHex: "#E8892B", size: "4-5Y", mrp: 1899, sellingPrice: 1299, stock: 12 },
       { sku: "HLS-K-WN-JK-67Y", colour: "Orange Gold", colourHex: "#E8892B", size: "6-7Y", mrp: 1899, sellingPrice: 1299, stock: 14 },

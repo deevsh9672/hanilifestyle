@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB, isMongoConfigured } from "@/lib/db";
 import { getCustomerSession } from "@/lib/auth";
 import { returnRequestSchema } from "@/lib/validation";
+import { buildOrderEmailHtml, sendEmail } from "@/lib/email";
 import { Order } from "@/models/Order";
 import { Product } from "@/models/Product";
 import { ReturnRequest } from "@/models/ReturnRequest";
@@ -98,6 +99,25 @@ export async function POST(req: NextRequest) {
       await mongoSession.endSession();
     }
 
+    if (order.customerSnapshot?.email) {
+      const mail = await sendEmail({
+        to: order.customerSnapshot.email,
+        subject: `Order Cancelled: ${order.orderNumber} — Hani Life Style`,
+        html: buildOrderEmailHtml({
+          customerName: order.customerSnapshot.name,
+          orderNumber: order.orderNumber,
+          status: "CANCELLED",
+          grandTotal: order.pricing.grandTotal,
+          paymentMethod: order.paymentMethod,
+          items: order.items,
+          pricing: order.pricing,
+          note: `Cancellation reason: ${reason}. Reserved stock has been restored.`,
+        }),
+      });
+      await Order.findByIdAndUpdate(order._id, {
+        $push: { emailLog: { event: "CANCELLED", sentAt: new Date(), success: mail.success, error: mail.error || "" } },
+      });
+    }
     return NextResponse.json({ ok: true, message: "Order cancelled and stock restored." });
   }
 
@@ -150,6 +170,23 @@ export async function POST(req: NextRequest) {
     at: new Date(),
   });
   await order.save();
+
+  if (order.customerSnapshot?.email) {
+    const mail = await sendEmail({
+      to: order.customerSnapshot.email,
+      subject: `${type} Requested: ${order.orderNumber} — Hani Life Style`,
+      html: buildOrderEmailHtml({
+        customerName: order.customerSnapshot.name,
+        orderNumber: order.orderNumber,
+        status: "RETURN_REQUESTED",
+        grandTotal: order.pricing.grandTotal,
+        items: order.items,
+        note: `${type} reason: ${reason}. Our team will review your request within 24 hours.`,
+      }),
+    });
+    order.emailLog.push({ event: "RETURN_REQUESTED", sentAt: new Date(), success: mail.success, error: mail.error || "" });
+    await order.save();
+  }
 
   return NextResponse.json({ ok: true, returnRequest: doc });
 }

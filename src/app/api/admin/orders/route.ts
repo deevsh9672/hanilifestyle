@@ -67,15 +67,19 @@ export async function PATCH(req: NextRequest) {
   if (emailEvents.includes(parsed.data.orderStatus) && order.customerSnapshot?.email) {
     const mail = await sendEmail({
       to: order.customerSnapshot.email,
-      subject: `Order ${order.orderNumber}: ${parsed.data.orderStatus.replace(/_/g, " ")}`,
+      subject: `Order ${order.orderNumber}: ${parsed.data.orderStatus.replace(/_/g, " ")} — Hani Life Style`,
       html: buildOrderEmailHtml({
         customerName: order.customerSnapshot.name,
         orderNumber: order.orderNumber,
         status: parsed.data.orderStatus as OrderStatus,
         grandTotal: order.pricing.grandTotal,
-        note: parsed.data.awbNumber
-          ? `Courier: ${parsed.data.courier || "Partner"} · Tracking ID: ${parsed.data.awbNumber}`
-          : parsed.data.note,
+        paymentMethod: `${order.paymentMethod} (${order.paymentStatus})`,
+        items: order.items,
+        shippingAddress: order.shippingAddress,
+        pricing: order.pricing,
+        courier: order.tracking?.courier,
+        awbNumber: order.tracking?.awbNumber,
+        note: parsed.data.note || undefined,
       }),
     });
     order.emailLog.push({
