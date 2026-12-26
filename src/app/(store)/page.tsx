@@ -24,16 +24,32 @@ import { getActiveBanners, queryProducts } from "@/lib/data-service";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [banners, allProductsRes, bestSellersRes] = await Promise.all([
+  const [banners, allProductsRes] = await Promise.all([
     getActiveBanners(),
     queryProducts({ limit: 48 }),
-    queryProducts({ tag: "best-seller", limit: 4 }),
   ]);
 
   const allProducts = allProductsRes.products;
-  const newArrivals = allProducts
-    .filter((p) => p.collectionTags.includes("new-arrival"))
-    .slice(0, 4);
+  const pickBySlugs = (slugs: string[]) =>
+    slugs
+      .map((s) => allProducts.find((p) => p.slug === s))
+      .filter((p): p is (typeof allProducts)[number] => Boolean(p));
+
+  // 4 distinct unique luxury photos (zero overlap with InteractiveShowcase!)
+  const newArrivals = pickBySlugs([
+    "high-rise-dark-indigo-wide-leg-jeans",
+    "boys-casual-cotton-shirt-shorts-coord",
+    "kids-fleece-lined-quilted-jacket",
+    "royal-plum-silk-bandhgala-kurta-set",
+  ]);
+
+  // 4 more distinct unique luxury photos (zero overlap with Showcase & New Arrivals!)
+  const bestSellers = pickBySlugs([
+    "zari-embroidered-plum-festive-lehenga",
+    "jaipur-block-print-cotton-kurti-palazzo-set",
+    "sanganer-silk-festive-saree-zari-border",
+    "warm-ochre-cotton-shirt",
+  ]);
 
   return (
     <div>
@@ -231,7 +247,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-4">
-            {bestSellersRes.products.map((product) => (
+            {bestSellers.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>

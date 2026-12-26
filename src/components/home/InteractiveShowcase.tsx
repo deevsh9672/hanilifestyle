@@ -27,8 +27,24 @@ const FILTER_TABS = [
 export function InteractiveShowcase({ products }: { products: ProductDTO[] }) {
   const [active, setActive] = useState<string>("all");
 
+  const FEATURED_SLUGS = [
+    "plum-zari-embroidered-anarkali-suit-set",
+    "jaipur-print-tiered-cotton-midi-dress",
+    "plum-pique-classic-polo-tshirt",
+    "dark-indigo-stretch-slim-fit-jeans",
+    "girls-ivory-floral-cotton-frock",
+    "embroidered-ivory-peplum-cotton-top",
+    "tailored-charcoal-formal-trousers",
+    "organic-cotton-muslin-infant-romper-set",
+  ];
+
   const filtered = (() => {
-    if (active === "all") return products.slice(0, 8);
+    if (active === "all") {
+      const picked = FEATURED_SLUGS.map((slug) =>
+        products.find((p) => p.slug === slug)
+      ).filter((p): p is ProductDTO => Boolean(p));
+      return picked.length >= 4 ? picked : products.slice(0, 8);
+    }
     if (active === "men" || active === "women" || active === "kids") {
       return products.filter((p) => p.categorySlug === active).slice(0, 8);
     }
